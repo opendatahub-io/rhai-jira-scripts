@@ -1,6 +1,6 @@
-# Integrating into the GitLab `RHAI-Jira-scripts` repository
+# Integrating into the GitHub `RHAI-Jira-scripts` repository
 
-This project is one independently installable tool in the future GitLab `RHAI-Jira-scripts` repository. Do not copy its files into the monorepo root.
+This project is one independently installable tool in the future GitHub `RHAI-Jira-scripts` repository. Do not copy its files into the monorepo root.
 
 ## Target layout
 
@@ -10,8 +10,8 @@ RHAI-Jira-scripts/
 ├── README.md
 ├── CONTRIBUTING.md
 ├── SECURITY.md
-├── .gitlab-ci.yml
-├── .gitlab/CODEOWNERS
+├── .GitHub-ci.yml
+├── .GitHub/CODEOWNERS
 ├── rhaistrat-onboarding/
 │   ├── README.md
 │   ├── plugin.yaml
@@ -52,7 +52,7 @@ Use the monorepo root `LICENSE`. Do not maintain a second license file inside th
 
 ### CI
 
-Do not create a nested `.gitlab-ci.yml`; GitLab discovers CI configuration at the repository root. Merge a dedicated job into the monorepo root `.gitlab-ci.yml`:
+Do not create a nested `.GitHub-ci.yml`; GitHub discovers CI configuration at the repository root. Merge a dedicated job into the monorepo root `.GitHub-ci.yml`:
 
 ```yaml
 rhaistrat-onboarding:test:
@@ -61,7 +61,7 @@ rhaistrat-onboarding:test:
   rules:
     - changes:
         - "rhaistrat-onboarding/**/*"
-        - ".gitlab-ci.yml"
+        - ".GitHub-ci.yml"
   before_script:
     - python -m pip install --upgrade pip
     - python -m pip install -e './rhaistrat-onboarding[test]'
@@ -85,15 +85,15 @@ Add this tool to the monorepo README with:
 
 ### Ownership
 
-Add the subproject path to the monorepo GitLab code-ownership file:
+Add the subproject path to the monorepo GitHub code-ownership file:
 
 ```text
 [RAI Jira Scripts][rhaistrat-onboarding]
-^[RAI Jira Scripts] @REPLACE_GITLAB_GROUP
-/rhaistrat-onboarding/ @REPLACE_GITLAB_GROUP
+^[RAI Jira Scripts] @REPLACE_GitHub_GROUP
+/rhaistrat-onboarding/ @REPLACE_GitHub_GROUP
 ```
 
-GitLab supports either root `CODEOWNERS`, `docs/CODEOWNERS`, or `.gitlab/CODEOWNERS`. Follow the chaibot-created repository convention and use the actual approved GitLab group or reviewers.
+GitHub supports either root `CODEOWNERS`, `docs/CODEOWNERS`, or `.GitHub/CODEOWNERS`. Follow the chaibot-created repository convention and use the actual approved GitHub group or reviewers.
 
 ### Security and contribution policy
 
@@ -116,12 +116,12 @@ Two layouts are valid:
 
 The Python package name `rhaistrat_onboarding` and CLI names are unique enough to coexist with other tools.
 
-## GitLab merge request workflow
+## GitHub merge request workflow
 
 After chaibot creates the project and the initial `main` branch:
 
 ```bash
-git clone git@gitlab.cee.redhat.com:<approved-group>/RHAI-Jira-scripts.git
+git clone git@GitHub.cee.redhat.com:<approved-group>/RHAI-Jira-scripts.git
 cd RHAI-Jira-scripts
 git switch -c add/rhaistrat-onboarding
 ```
@@ -132,7 +132,7 @@ Copy the project into the `rhaistrat-onboarding/` directory, merge the root-leve
 git push -u origin add/rhaistrat-onboarding
 ```
 
-Open a merge request in GitLab from `add/rhaistrat-onboarding` to `main`. Use the project’s approved merge-request template and reviewers from the chaibot-generated ownership configuration.
+Open a merge request in GitHub from `add/rhaistrat-onboarding` to `main`. Use the project’s approved merge-request template and reviewers from the chaibot-generated ownership configuration.
 
 ## Compatibility checks after porting
 
