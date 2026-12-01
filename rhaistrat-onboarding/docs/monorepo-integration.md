@@ -1,17 +1,17 @@
-# Integrating into the GitHub `RHAI-Jira-scripts` repository
+# Integrating into `opendatahub-io/rhai-jira-scripts`
 
-This project is one independently installable tool in the future GitHub `RHAI-Jira-scripts` repository. Do not copy its files into the monorepo root.
+This project is one independently installable tool in the `opendatahub-io/rhai-jira-scripts` repository. Do not copy its files into the monorepo root.
 
 ## Target layout
 
 ```text
-RHAI-Jira-scripts/
+rhai-jira-scripts/
 ├── LICENSE
 ├── README.md
 ├── CONTRIBUTING.md
 ├── SECURITY.md
-├── .GitHub-ci.yml
-├── .GitHub/CODEOWNERS
+├── CODEOWNERS
+├── .github/workflows/
 ├── rhaistrat-onboarding/
 │   ├── README.md
 │   ├── plugin.yaml
@@ -52,29 +52,39 @@ Use the monorepo root `LICENSE`. Do not maintain a second license file inside th
 
 ### CI
 
-Do not create a nested `.GitHub-ci.yml`; GitHub discovers CI configuration at the repository root. Merge a dedicated job into the monorepo root `.GitHub-ci.yml`:
+Do not copy the subproject workflow into a nested `.github/workflows/` directory; GitHub only discovers workflows at the repository root. Merge a dedicated job into a root workflow such as `.github/workflows/rhaistrat-onboarding.yml`:
 
 ```yaml
-rhaistrat-onboarding:test:
-  stage: test
-  image: python:3.12
-  rules:
-    - changes:
-        - "rhaistrat-onboarding/**/*"
-        - ".GitHub-ci.yml"
-  before_script:
-    - python -m pip install --upgrade pip
-    - python -m pip install -e './rhaistrat-onboarding[test]'
-  script:
-    - python -m pytest rhaistrat-onboarding/tests -v --tb=short -W ignore::DeprecationWarning
-    - rhaistrat-onboarding-validate --config rhaistrat-onboarding/config/onboarding-policy.example.yaml
-```
+name: rhaistrat-onboarding
 
-Add Python 3.11/3.12 matrix jobs if the monorepo uses a matrix.
+on:
+  pull_request:
+    paths:
+      - "rhaistrat-onboarding/**"
+      - ".github/workflows/rhaistrat-onboarding.yml"
+  push:
+    branches: [main]
+    paths:
+      - "rhaistrat-onboarding/**"
+      - ".github/workflows/rhaistrat-onboarding.yml"
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install -e './rhaistrat-onboarding[test]'
+      - run: python -m pytest rhaistrat-onboarding/tests -v
+      - run: rhaistrat-onboarding-validate \
+          --config rhaistrat-onboarding/config/onboarding-policy.example.yaml
+```
 
 ### Root documentation
 
-Add this tool to the monorepo README with:
+Add this tool to the root `README.md` with:
 
 - purpose
 - entry-point command
@@ -85,15 +95,14 @@ Add this tool to the monorepo README with:
 
 ### Ownership
 
-Add the subproject path to the monorepo GitHub code-ownership file:
+Use the actual configured maintainer team in `CODEOWNERS`:
 
 ```text
-[RAI Jira Scripts][rhaistrat-onboarding]
-^[RAI Jira Scripts] @REPLACE_GitHub_GROUP
-/rhaistrat-onboarding/ @REPLACE_GitHub_GROUP
+* @opendatahub-io/rhai-jira-scripts-maintainers
+/rhaistrat-onboarding/ @opendatahub-io/rhai-jira-scripts-maintainers
 ```
 
-GitHub supports either root `CODEOWNERS`, `docs/CODEOWNERS`, or `.GitHub/CODEOWNERS`. Follow the chaibot-created repository convention and use the actual approved GitHub group or reviewers.
+The members team has push access but is not the code-ownership team.
 
 ### Security and contribution policy
 
@@ -116,23 +125,23 @@ Two layouts are valid:
 
 The Python package name `rhaistrat_onboarding` and CLI names are unique enough to coexist with other tools.
 
-## GitHub merge request workflow
+## GitHub pull-request workflow
 
-After chaibot creates the project and the initial `main` branch:
+After the empty repository and initial `main` branch exist:
 
 ```bash
-git clone git@GitHub.cee.redhat.com:<approved-group>/RHAI-Jira-scripts.git
-cd RHAI-Jira-scripts
+git clone git@github.com:opendatahub-io/rhai-jira-scripts.git
+cd rhai-jira-scripts
 git switch -c add/rhaistrat-onboarding
 ```
 
-Copy the project into the `rhaistrat-onboarding/` directory, merge the root-level files, run the compatibility checks, then push:
+Copy the project into `rhaistrat-onboarding/`, merge the root-level files and workflow, run the compatibility checks, then push:
 
 ```bash
 git push -u origin add/rhaistrat-onboarding
 ```
 
-Open a merge request in GitHub from `add/rhaistrat-onboarding` to `main`. Use the project’s approved merge-request template and reviewers from the chaibot-generated ownership configuration.
+Open a pull request in GitHub from `add/rhaistrat-onboarding` to `main`. Use the repository’s pull-request template and request review from `@opendatahub-io/rhai-jira-scripts-maintainers`.
 
 ## Compatibility checks after porting
 
