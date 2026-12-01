@@ -1,0 +1,131 @@
+{
+  "templates": {
+    "DevPreview": {
+      "project": "RHAI",
+      "issue_type": "Epic",
+      "summary": "[Template] Dev Preview - ODH and RHOAI Integrations [Component/feature Name]",
+      "fields": {
+        "description": "Dev Preview onboarding template.",
+        "priority": {"name": "Normal"},
+        "customfield_200": "Template checklist",
+        "labels": ["approved-onboarding-template"]
+      },
+      "children": [
+        {
+          "issue_type": "Task",
+          "summary": "Security and scanning readiness",
+          "fields": {
+            "description": "Complete security and scanning review.",
+            "priority": {"name": "Normal"},
+            "customfield_201": "Child checklist"
+          }
+        },
+        {
+          "issue_type": "Task",
+          "summary": "Component mapping",
+          "fields": {
+            "description": "Map the component into the platform operator.",
+            "priority": {"name": "Normal"}
+          }
+        }
+      ]
+    },
+    "TechPreview": {
+      "project": "RHAI",
+      "issue_type": "Epic",
+      "summary": "[Template] Tech Preview - ODH and RHOAI Integrations [Component/feature Name]",
+      "fields": {
+        "description": "Tech Preview onboarding template.",
+        "priority": {"name": "Normal"},
+        "labels": ["approved-onboarding-template"]
+      },
+      "children": [
+        {
+          "issue_type": "Task",
+          "summary": "Support readiness review",
+          "fields": {"description": "Confirm support model.", "priority": {"name": "Normal"}}
+        },
+        {
+          "issue_type": "Task",
+          "summary": "Telemetry and alerting review",
+          "fields": {"description": "Define monitoring ownership.", "priority": {"name": "Normal"}}
+        }
+      ]
+    },
+    "GA": {
+      "project": "RHAI",
+      "issue_type": "Epic",
+      "summary": "[Template] General Availability - ODH and RHOAI Integrations [Component/feature Name]",
+      "fields": {
+        "description": "GA onboarding template.",
+        "priority": {"name": "Normal"},
+        "labels": ["approved-onboarding-template"]
+      },
+      "children": [
+        {
+          "issue_type": "Task",
+          "summary": "GA support handoff",
+          "fields": {"description": "Complete GA support handoff.", "priority": {"name": "Normal"}}
+        },
+        {
+          "issue_type": "Task",
+          "summary": "GA lifecycle and upgrade review",
+          "fields": {"description": "Review lifecycle behavior.", "priority": {"name": "Normal"}}
+        }
+      ]
+    },
+    "signoff": {
+      "project": "RHAI",
+      "issue_type": "Epic",
+      "summary": "Feature Complete Signoff",
+      "fields": {
+        "description": "Complete Feature signoff.",
+        "priority": {"name": "Normal"},
+        "customfield_300": "Signoff checklist",
+        "labels": ["approved-onboarding-template"]
+      },
+      "children": [
+        {
+          "issue_type": "Task",
+          "summary": "Product signoff review",
+          "fields": {"description": "Complete product signoff.", "priority": {"name": "Normal"}}
+        }
+      ]
+    }
+  },
+  "features": {
+    "dev_preview": {
+      "project": "RHAISTRAT",
+      "issue_type": "Feature",
+      "summary": "Dev Preview component Alpha",
+      "release_type": "Dev Preview",
+      "assignee": "admin"
+    },
+    "tech_preview": {
+      "project": "RHAISTRAT",
+      "issue_type": "Feature",
+      "summary": "Tech Preview component Beta",
+      "release_type": "Tech Preview",
+      "assignee": "admin"
+    },
+    "ga": {
+      "project": "RHAISTRAT",
+      "issue_type": "Feature",
+      "summary": "GA component Gamma",
+      "release_type": "GA",
+      "assignee": "admin"
+    },
+    "missing_assignee": {
+      "project": "RHAISTRAT",
+      "issue_type": "Feature",
+      "summary": "Feature without assignee",
+      "release_type": "Dev Preview"
+    },
+    "missing_release_type": {
+      "project": "RHAISTRAT",
+      "issue_type": "Feature",
+      "summary": "Feature without release type",
+      "assignee": "admin"
+    }
+  }
+}

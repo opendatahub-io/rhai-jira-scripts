@@ -1,0 +1,2 @@
+pytest>=8.0
+jira-emulator @ git+https://github.com/jctanner/jira-emulator.git@a9b93fcb333b51243a1fe8d549611623ee7dca73

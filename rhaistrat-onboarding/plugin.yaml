@@ -1,0 +1,22 @@
+name: rhaistrat-onboarding
+version: "1.0.0"
+description: Ensure release-type and Feature Complete Signoff onboarding Epics exist under a RHAISTRAT Feature.
+runtime: python3
+entrypoint: rhaistrat-onboarding
+command:
+  - run
+event_kind: rhaistrat.feature.release_type_changed
+input:
+  feature_key_env: FEATURE_KEY
+  previous_release_type_env: PREVIOUS_RELEASE_TYPE
+  json_argument: --input-json
+environment:
+  required:
+    - JIRA_SERVER
+    - JIRA_USER
+    - JIRA_TOKEN
+  policy_config: ONBOARDING_POLICY
+safety:
+  dry_run_by_default: true
+  execute_flag: --execute
+output: json

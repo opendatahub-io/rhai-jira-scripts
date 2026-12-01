@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "rhaistrat-onboarding"
+version = "1.0.0"
+description = "Deterministic Jira plugin that creates release and signoff onboarding Epics for RHAISTRAT Features"
+requires-python = ">=3.11"
+dependencies = [
+  "PyYAML>=6.0,<7.0",
+]
+
+[project.optional-dependencies]
+test = [
+  "pytest>=8.0",
+  "jira-emulator @ git+https://github.com/jctanner/jira-emulator.git@a9b93fcb333b51243a1fe8d549611623ee7dca73",
+]
+
+[project.scripts]
+rhaistrat-onboarding = "rhaistrat_onboarding.cli:main"
+rhaistrat-onboarding-preflight = "rhaistrat_onboarding.preflight:main"
+rhaistrat-onboarding-validate = "rhaistrat_onboarding.validate_config:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]

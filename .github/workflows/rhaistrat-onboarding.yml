@@ -1,0 +1,33 @@
+name: rhaistrat-onboarding
+
+on:
+  pull_request:
+    paths:
+      - "rhaistrat-onboarding/**"
+      - ".github/workflows/rhaistrat-onboarding.yml"
+  push:
+    branches: [main]
+    paths:
+      - "rhaistrat-onboarding/**"
+      - ".github/workflows/rhaistrat-onboarding.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.11", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+          cache: pip
+      - run: python -m pip install --upgrade pip
+      - run: python -m pip install -e './rhaistrat-onboarding[test]'
+      - run: python -m pytest rhaistrat-onboarding/tests -v --tb=short -W ignore::DeprecationWarning
+      - run: rhaistrat-onboarding-validate --config rhaistrat-onboarding/config/onboarding-policy.example.yaml

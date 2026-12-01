@@ -1,0 +1,86 @@
+schema_version: "2.0"
+
+jira:
+  api_version: "3"
+  auth_scheme: basic               # basic (Atlassian Cloud) | bearer
+  verify_tls: true
+  timeout_seconds: 60
+  filter_createable_fields: false  # Enable only when Jira createmeta is available/needed.
+  # Runtime connection values come from the pipeline environment:
+  #   JIRA_SERVER, JIRA_USER, JIRA_TOKEN
+
+feature:
+  project_key: RHAISTRAT
+  issue_type: Feature
+  release_type:
+    field: customfield_REPLACE_RELEASE_TYPE
+    aliases:
+      DevPreview: ["Dev Preview", "DevPreview", "dev-preview"]
+      TechPreview: ["Tech Preview", "TechPreview", "tech-preview"]
+      GA: ["General Availability", "GA", "generally-available"]
+
+onboarding:
+  project_key: RHAI
+  epic_issue_type: Epic
+  # Exact template copy: all createable fields are copied unless explicitly excluded.
+  clone:
+    summary_mode: name_template    # template | name_template
+    copy_template_labels: true
+    preserve_internal_links: true
+    additional_excluded_fields:
+      - customfield_10011   # Epic Name; summary is generated from name_template.
+      - customfield_10014   # Epic Link; source-specific and must point at the new Epic.
+  name_template: "[Platform Onboarding] {feature_key} {feature_summary} [{release_type}]"
+  labels:
+    release_correlation_template: "rhaistrat-onboarding-{feature_key}-{release_type}"
+    signoff_correlation_template: "rhaistrat-feature-complete-signoff-{feature_key}"
+    audit: "ai-sdlc-onboarding"
+  assignee:
+    source_field: assignee
+    require_on_feature: true
+    apply_to_epics: true
+  signoff:
+    enabled: true
+    template_key: RHAI-49532
+    minimum_children: 0
+    name_template: "[Feature Complete Signoff] {feature_key} {feature_summary}"
+  required_fields: []
+    # Example:
+    # - field: customfield_REPLACE_RELEASE_TYPE
+    #   value: "{release_type}"
+  parent:
+    field: parent
+  children:
+    discovery: subtasks           # subtasks | jql
+    minimum_children: 1
+    jql: ""                       # Required when discovery=jql, e.g. 'parent = {key} ORDER BY created ASC'
+    name_template: "{source_summary}"  # Used only when summary_mode=name_template.
+    ordering: source              # source | summary_asc
+    labels:
+      source_template: "onboarding-src-{source_key}"
+
+# Approved release-type templates in RHAI.
+templates:
+  DevPreview:
+    key: RHAI-49450
+  TechPreview:
+    key: RHAI-49481
+  GA:
+    key: RHAI-49520
+
+execution:
+  mode: dry-run                   # dry-run | production
+  production_enabled: false      # Must be true before a Jira mutation can run.
+  require_explicit_execute_flag: true
+  stop_on_first_error: true
+
+validation:
+  allow_placeholders: true       # Set false in the production configuration.
+
+permissions:
+  jira_scopes:
+    - Browse the RHAISTRAT Feature project
+    - Browse the approved template project
+    - Create and edit Epics and child issues in RHAI
+    - Set the configured parent field on RHAI Epics
+  service_account: "REPLACE_WITH_JIRA_SERVICE_ACCOUNT"
